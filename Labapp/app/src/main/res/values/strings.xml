@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DriveNext</string>
+    <string name="app_slogan">Поможем найти твою следующую поездку</string>
+    <string name="app_logo">Логотип приложения</string>
+</resources>
