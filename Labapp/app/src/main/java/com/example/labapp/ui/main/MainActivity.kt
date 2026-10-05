@@ -1,6 +1,5 @@
-package com.example.labapp
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
+package com.example.labapp.ui.main
+
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -8,38 +7,39 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.core.content.edit
+import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.widget.ViewPager2
+import com.example.labapp.R
 import com.example.labapp.ui.onboarding.OnboardingAdapter
-import com.example.labapp.ui.onboarding.OnboardingPage
-import kotlinx.coroutines.delay
+import com.example.labapp.ui.onboarding.onboardingPages
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModels { MainViewModel.Factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        showLoadingScreen()
-    }
-
-    private fun showLoadingScreen() {
-        setContentView(R.layout.loading_screen)
 
         lifecycleScope.launch {
-            delay(LOADING_DURATION_MS)
-            if (checkInternetConnection()) {
-                if (isSkipOnboarding()) {
-                    showMain()
-                } else {
-                    showOnboarding()
-                }
-
-            } else {
-                showNoConnectionScreen()
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect(::render)
             }
+        }
+    }
+
+    private fun render(state: MainUiState) {
+        when (state) {
+            MainUiState.Loading -> setContentView(R.layout.loading_screen)
+            MainUiState.NoConnection -> showNoConnectionScreen()
+            MainUiState.Onboarding -> showOnboarding()
+            MainUiState.Main -> setContentView(R.layout.main_screen)
         }
     }
 
@@ -47,52 +47,41 @@ class MainActivity : ComponentActivity() {
         setContentView(R.layout.no_connection_screen)
 
         findViewById<Button>(R.id.retry_button).setOnClickListener {
-            showLoadingScreen()
+            viewModel.onRetryClick()
         }
     }
 
     private fun showOnboarding() {
         setContentView(R.layout.onboarding_screen)
 
-        val pages = listOf(
-            OnboardingPage(R.drawable.onboarding_1, R.string.onboarding_title_1, R.string.onboarding_desc_1),
-            OnboardingPage(R.drawable.onboarding_2, R.string.onboarding_title_2, R.string.onboarding_desc_2),
-            OnboardingPage(R.drawable.onboarding_3, R.string.onboarding_title_3, R.string.onboarding_desc_3)
-        )
-
         val viewPager = findViewById<ViewPager2>(R.id.viewPager)
         val nextButton = findViewById<Button>(R.id.next_button)
         val skipButton = findViewById<TextView>(R.id.skip_button)
         val indicator = findViewById<LinearLayout>(R.id.indicator)
 
-        viewPager.adapter = OnboardingAdapter(pages)
-        val dots = createIndicatorDots(indicator, pages.size)
+        viewPager.adapter = OnboardingAdapter(onboardingPages)
+        val dots = createIndicatorDots(indicator, onboardingPages.size)
 
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
-                val isLast = position == pages.lastIndex
+                viewModel.onOnboardingPageSelected(position)
+                val isLast = position == onboardingPages.lastIndex
                 nextButton.setText(if (isLast) R.string.onboarding_start else R.string.onboarding_next)
                 updateIndicator(dots, position)
             }
         })
+        viewPager.setCurrentItem(viewModel.onboardingPage, false)
 
         nextButton.setOnClickListener {
-            if (viewPager.currentItem < pages.lastIndex) {
+            if (viewPager.currentItem < onboardingPages.lastIndex) {
                 viewPager.currentItem += 1
             } else {
-                finishOnboarding()
+                viewModel.onOnboardingFinished()
             }
         }
 
-        skipButton.setOnClickListener { finishOnboarding() }
+        skipButton.setOnClickListener { viewModel.onOnboardingFinished() }
     }
-
-    private fun showMain() {
-        setContentView(R.layout.main_screen)
-    }
-
-    private fun isSkipOnboarding(): Boolean =
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getBoolean(KEY_ONBOARDING_DONE, false)
 
     private fun createIndicatorDots(container: LinearLayout, count: Int): List<View> {
         container.removeAllViews()
@@ -118,27 +107,5 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
-    }
-
-    private fun finishOnboarding() {
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit {
-            putBoolean(KEY_ONBOARDING_DONE, true)
-        }
-        showMain()
-    }
-
-    fun checkInternetConnection() : Boolean {
-        val connectivityManager = getSystemService(ConnectivityManager::class.java)
-
-        val network = connectivityManager.activeNetwork
-        val capabilities = connectivityManager.getNetworkCapabilities(network)
-        val hasInternet = capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
-        return hasInternet
-    }
-
-    private companion object {
-        const val LOADING_DURATION_MS = 2000L
-        const val PREFS_NAME = "app_prefs"
-        const val KEY_ONBOARDING_DONE = "onboarding_done"
     }
 }
