@@ -7,5 +7,10 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="dark_grey">#B3000000</color>
+    <color name="light_grey">#D0D5DD</color>
+    <color name="grey">#667085</color>
+    <color name="label_grey">#344054</color>
+    <color name="input_shadow">#14101828</color>
+    <color name="error_red">#F04438</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
