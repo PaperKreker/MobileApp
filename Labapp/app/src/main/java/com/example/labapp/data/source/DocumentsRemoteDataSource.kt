@@ -7,6 +7,7 @@ import io.github.jan.supabase.storage.storage
 import io.ktor.http.ContentType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.core.net.toUri
 
 class DocumentsRemoteDataSource(
     private val context: Context,
@@ -15,7 +16,7 @@ class DocumentsRemoteDataSource(
 
     suspend fun uploadPhoto(userId: String, name: String, uri: String): String = remoteCall {
         val bytes = withContext(Dispatchers.IO) {
-            checkNotNull(context.contentResolver.openInputStream(Uri.parse(uri))).use { it.readBytes() }
+            checkNotNull(context.contentResolver.openInputStream(uri.toUri())).use { it.readBytes() }
         }
         val path = "$userId/$name.jpg"
         client.storage.from(BUCKET).upload(path, bytes) {

@@ -40,6 +40,7 @@ import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import androidx.core.net.toUri
 
 class MainActivity : ComponentActivity() {
 
@@ -315,7 +316,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             avatar.clipToOutline = true
-            avatar.setImageURI(Uri.parse(uri))
+            avatar.setImageURI(uri.toUri())
         }
         showUploadedPhoto(R.id.sign_up_license_photo_image, R.id.sign_up_license_photo_text, data.licensePhotoUri)
         showUploadedPhoto(R.id.sign_up_passport_photo_image, R.id.sign_up_passport_photo_text, data.passportPhotoUri)
@@ -327,7 +328,7 @@ class MainActivity : ComponentActivity() {
         findViewById<ImageView>(imageId).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             clipToOutline = true
-            setImageURI(Uri.parse(uri))
+            setImageURI(uri.toUri())
         }
         findViewById<TextView>(textId).setText(R.string.photo_uploaded)
     }
