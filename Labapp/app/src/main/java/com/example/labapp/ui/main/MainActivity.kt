@@ -1,6 +1,7 @@
 package com.example.labapp.ui.main
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.graphics.Outline
 import android.net.Uri
 import android.os.Bundle
@@ -34,6 +35,9 @@ import com.example.labapp.domain.model.SignUpData
 import com.example.labapp.domain.model.SignUpField
 import com.example.labapp.domain.model.SignUpStep
 import com.example.labapp.domain.model.ValidationError
+import com.example.labapp.ui.auth.GoogleSignInClient
+import com.example.labapp.ui.home.HomeActivity
+import com.example.labapp.ui.messageRes
 import com.example.labapp.ui.onboarding.OnboardingAdapter
 import com.example.labapp.ui.onboarding.onboardingPages
 import com.google.android.material.textfield.TextInputEditText
@@ -45,6 +49,8 @@ import androidx.core.net.toUri
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels { MainViewModel.Factory }
+
+    private val googleSignInClient by lazy { GoogleSignInClient(this) }
 
     private val pickAvatar = registerForActivityResult(PickVisualMedia()) { uri ->
         uri?.let { onPhotoPicked(SignUpField.AVATAR, it) { value -> copy(avatarUri = value) } }
@@ -107,12 +113,17 @@ class MainActivity : ComponentActivity() {
             MainUiState.Loading -> setContentView(R.layout.loading_screen)
             MainUiState.NoConnection -> showNoConnectionScreen()
             MainUiState.Onboarding -> showOnboarding()
-            MainUiState.Main -> setContentView(R.layout.main_screen)
+            MainUiState.Main -> openHome()
             MainUiState.Auth -> showAuth()
             MainUiState.SignIn -> showSignIn()
             is MainUiState.SignUp -> showSignUp(state.step)
             MainUiState.Congratulations -> showCongratulations()
         }
+    }
+
+    private fun openHome() {
+        startActivity(Intent(this, HomeActivity::class.java))
+        finish()
     }
 
     private fun showNoConnectionScreen() {
@@ -170,6 +181,9 @@ class MainActivity : ComponentActivity() {
         bindSignInInput(R.id.login_password_input, SignInField.PASSWORD, data.password) { copy(password = it) }
 
         findViewById<Button>(R.id.login_button).setOnClickListener { viewModel.onSignInClick() }
+        findViewById<View>(R.id.login_google_button).setOnClickListener {
+            lifecycleScope.launch { viewModel.onGoogleSignInResult(googleSignInClient.requestIdToken()) }
+        }
         findViewById<TextView>(R.id.register_link).setOnClickListener { viewModel.onRegisterClick() }
 
         renderErrors(viewModel.signInErrors.value, signInErrorViews)
@@ -334,8 +348,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun renderRequestInProgress(inProgress: Boolean) {
-        listOf(R.id.login_button, R.id.sign_up_3_next_button).forEach { buttonId ->
-            findViewById<Button>(buttonId)?.apply {
+        listOf(R.id.login_button, R.id.login_google_button, R.id.sign_up_3_next_button).forEach { buttonId ->
+            findViewById<View>(buttonId)?.apply {
                 isEnabled = !inProgress
                 alpha = if (inProgress) DISABLED_ALPHA else 1f
             }
@@ -343,15 +357,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun showRemoteError(error: RemoteError) {
-        val message = when (error) {
-            RemoteError.INVALID_CREDENTIALS -> R.string.error_invalid_credentials
-            RemoteError.USER_ALREADY_EXISTS -> R.string.error_user_already_exists
-            RemoteError.WEAK_PASSWORD -> R.string.error_weak_password
-            RemoteError.EMAIL_CONFIRMATION_REQUIRED -> R.string.error_email_confirmation_required
-            RemoteError.NETWORK -> R.string.error_network
-            RemoteError.UNKNOWN -> R.string.error_unknown
-        }
-        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+        Toast.makeText(this, error.messageRes(), Toast.LENGTH_LONG).show()
     }
 
     private fun <F> renderErrors(errors: Map<F, ValidationError>, errorViews: Map<F, Pair<Int?, Int>>) {

@@ -10,7 +10,20 @@ class ProfileRemoteDataSource(private val client: SupabaseClient) {
         client.from(TABLE).insert(profile)
     }
 
+    suspend fun getProfile(userId: String): ProfileDto? = remoteCall {
+        client.from(TABLE)
+            .select { filter { eq(COLUMN_ID, userId) } }
+            .decodeSingleOrNull<ProfileDto>()
+    }
+
+    suspend fun updateAvatarPath(userId: String, path: String) = remoteCall {
+        client.from(TABLE).update({ set("avatar_path", path) }) {
+            filter { eq(COLUMN_ID, userId) }
+        }
+    }
+
     private companion object {
         const val TABLE = "profiles"
+        const val COLUMN_ID = "id"
     }
 }

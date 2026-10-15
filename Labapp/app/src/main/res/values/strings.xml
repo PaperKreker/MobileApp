@@ -70,4 +70,55 @@
     <string name="error_email_confirmation_required">Подтвердите электронную почту по ссылке из письма</string>
     <string name="error_network">Не удалось подключиться к серверу. Проверьте интернет</string>
     <string name="error_unknown">Что-то пошло не так. Попробуйте ещё раз</string>
+    <string name="error_google_not_configured">Вход через Google не настроен</string>
+    <string name="error_no_google_account">На устройстве нет аккаунта Google</string>
+    <string name="error_google_sign_in_failed">Не удалось войти через Google</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_bookmarks">Избранное</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_profile">Профиль</string>
+    <string name="settings_bookings">Мои бронирования</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_connect_car">Подключить свой автомобиль</string>
+    <string name="settings_help">Помощь</string>
+    <string name="settings_invite">Пригласи друга</string>
+    <string name="settings_sign_out">Выйти из аккаунта</string>
+    <string name="bookmarks_empty">Здесь появятся сохранённые автомобили</string>
+    <string name="search_hint">Введите марку автомобиля</string>
+    <string name="home_title">Давайте найдем автомобиль</string>
+    <string name="search_results_title">Результаты поиска</string>
+    <string name="car_price">%1$d₽</string>
+    <string name="car_price_per_day">в день</string>
+    <string name="car_book">Забронировать</string>
+    <string name="car_details">Детали</string>
+    <string name="error_load_cars">Не удалось загрузить данные. Попробуйте снова.</string>
+    <string name="error_search_cars">Не удалось выполнить поиск. Попробуйте снова.</string>
+    <string name="search_empty">Ничего не найдено</string>
+    <string name="retry">Повторить</string>
+    <string name="in_development">Раздел в разработке</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_change_avatar">Изменить фото профиля</string>
+    <string name="profile_joined">Присоединился в %1$s %2$d</string>
+    <string name="profile_password">Пароль</string>
+    <string name="profile_change_password">Поменять пароль</string>
+    <string name="profile_gender">Пол</string>
+    <string name="profile_google">Google</string>
+    <string name="profile_not_connected">Не подключён</string>
+    <string name="profile_sign_out">Выйти из профиля</string>
+    <string-array name="months_prepositional">
+        <item>январе</item>
+        <item>феврале</item>
+        <item>марте</item>
+        <item>апреле</item>
+        <item>мае</item>
+        <item>июне</item>
+        <item>июле</item>
+        <item>августе</item>
+        <item>сентябре</item>
+        <item>октябре</item>
+        <item>ноябре</item>
+        <item>декабре</item>
+    </string-array>
 </resources>

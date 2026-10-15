@@ -29,8 +29,10 @@ import com.example.labapp.domain.usecase.IsOnboardingCompletedUseCase
 import com.example.labapp.domain.usecase.IsSignedInUseCase
 import com.example.labapp.domain.usecase.RegisterUserUseCase
 import com.example.labapp.domain.usecase.SignInUseCase
+import com.example.labapp.domain.usecase.SignInWithGoogleUseCase
 import com.example.labapp.domain.usecase.ValidateSignInUseCase
 import com.example.labapp.domain.usecase.ValidateSignUpUseCase
+import com.example.labapp.ui.auth.GoogleSignInResult
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -48,6 +50,7 @@ class MainViewModel(
     private val isSignedIn: IsSignedInUseCase,
     private val validateSignIn: ValidateSignInUseCase,
     private val signIn: SignInUseCase,
+    private val signInWithGoogle: SignInWithGoogleUseCase,
     private val validateSignUp: ValidateSignUpUseCase,
     private val registerUser: RegisterUserUseCase
 ) : ViewModel() {
@@ -115,6 +118,18 @@ class MainViewModel(
             signIn(signInData)
             signInData = SignInData()
             _uiState.value = MainUiState.Main
+        }
+    }
+
+    fun onGoogleSignInResult(result: GoogleSignInResult) {
+        when (result) {
+            is GoogleSignInResult.Success -> runRequest {
+                signInWithGoogle(result.idToken, result.rawNonce)
+                signInData = SignInData()
+                _uiState.value = MainUiState.Main
+            }
+            is GoogleSignInResult.Failure -> _remoteErrors.trySend(result.error)
+            GoogleSignInResult.Cancelled -> Unit
         }
     }
 
@@ -220,6 +235,7 @@ class MainViewModel(
                     IsSignedInUseCase(authRepository),
                     ValidateSignInUseCase(),
                     SignInUseCase(authRepository),
+                    SignInWithGoogleUseCase(authRepository),
                     ValidateSignUpUseCase(),
                     RegisterUserUseCase(authRepository, userRepository)
                 )

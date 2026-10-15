@@ -26,6 +26,10 @@ class DocumentsRemoteDataSource(
         path
     }
 
+    suspend fun downloadPhoto(path: String): ByteArray = remoteCall {
+        client.storage.from(BUCKET).downloadAuthenticated(path)
+    }
+
     private companion object {
         const val BUCKET = "documents"
     }

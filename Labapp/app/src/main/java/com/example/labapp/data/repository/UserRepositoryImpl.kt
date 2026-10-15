@@ -3,6 +3,8 @@ package com.example.labapp.data.repository
 import com.example.labapp.data.model.ProfileDto
 import com.example.labapp.data.source.DocumentsRemoteDataSource
 import com.example.labapp.data.source.ProfileRemoteDataSource
+import com.example.labapp.domain.model.Gender
+import com.example.labapp.domain.model.ProfileData
 import com.example.labapp.domain.model.User
 import com.example.labapp.domain.repository.UserRepository
 
@@ -32,6 +34,22 @@ class UserRepositoryImpl(
                 passportPhotoPath = passportPhotoPath
             )
         )
+    }
+
+    override suspend fun getProfileData(userId: String): ProfileData? {
+        val profile = profileDataSource.getProfile(userId) ?: return null
+        return ProfileData(
+            fullName = "${profile.firstName} ${profile.lastName}",
+            gender = Gender.valueOf(profile.gender),
+            avatarPath = profile.avatarPath
+        )
+    }
+
+    override suspend fun getAvatar(path: String): ByteArray = documentsDataSource.downloadPhoto(path)
+
+    override suspend fun updateAvatar(userId: String, uri: String) {
+        val path = documentsDataSource.uploadPhoto(userId, AVATAR, uri)
+        profileDataSource.updateAvatarPath(userId, path)
     }
 
     private companion object {
