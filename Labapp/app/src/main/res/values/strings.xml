@@ -121,4 +121,47 @@
         <item>ноябре</item>
         <item>декабре</item>
     </string-array>
+    <string name="details_title">Детали</string>
+    <string name="details_address">Адрес нахождения</string>
+    <string name="details_description">Описание</string>
+    <string name="details_favorite">Избранное</string>
+    <string name="car_price_per_day_short">%1$d₽/день</string>
+    <string name="error_favorite">Не удалось добавить в избранное. Попробуйте снова.</string>
+    <string name="rental_title">Оформление аренды</string>
+    <string name="rental_start">Начало аренды:</string>
+    <string name="rental_end">Конец аренды:</string>
+    <string name="rental_rent">Аренда автомобиля</string>
+    <string name="rental_insurance">Страховка</string>
+    <string name="rental_total">Итого</string>
+    <string name="rental_deposit">Возвращаемый депозит</string>
+    <string name="rental_continue">Продолжить</string>
+    <string name="rental_dates_title">Даты аренды</string>
+    <string name="rental_time_date">08:00, %1$s</string>
+    <string name="money">%1$d₽</string>
+    <string name="error_booking">Не удалось оформить бронирование. Попробуйте снова.</string>
+    <string name="success_title">Удачной поездки</string>
+    <string name="success_message">Бронирование успешно создано</string>
+    <string name="success_to_bookings">Перейти к своим бронированиям</string>
+    <string name="success_home">Домой</string>
+    <string name="bookings_title">Мои бронирования</string>
+    <string name="bookings_empty">У вас пока нет бронирований</string>
+    <string name="booking_car_name">%1$s %2$s</string>
+    <string name="booking_active_start">Начало аренды: %1$s</string>
+    <string name="booking_finished">Аренда завершена, %1$s</string>
+    <string name="booking_details_title">Бронирование # %1$s</string>
+    <string name="booking_driver">ФИО водителя</string>
+    <string name="booking_license">Номер ВУ</string>
+    <string name="booking_status">Статус аренды</string>
+    <string name="booking_status_approved">Одобрено</string>
+    <string name="booking_status_finished">Завершена</string>
+    <string name="booking_rent">Аренда</string>
+    <string name="booking_total">Общая сумма</string>
+    <string name="booking_cancel">Отменить бронирование</string>
+    <string name="favorites_title">Избранное</string>
+    <plurals name="days_count">
+        <item quantity="one">x%d день</item>
+        <item quantity="few">x%d дня</item>
+        <item quantity="many">x%d дней</item>
+        <item quantity="other">x%d дня</item>
+    </plurals>
 </resources>

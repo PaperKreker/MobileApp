@@ -10,6 +10,10 @@ class CarRemoteDataSource(private val client: SupabaseClient) {
         client.from(TABLE).select().decodeList<CarDto>()
     }
 
+    suspend fun getCar(id: Long): CarDto = remoteCall {
+        client.from(TABLE).select { filter { eq("id", id) } }.decodeSingle<CarDto>()
+    }
+
     suspend fun searchCars(query: String): List<CarDto> = remoteCall {
         client.from(TABLE).select {
             filter {

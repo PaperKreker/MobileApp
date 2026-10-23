@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bookingDetailsScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:theme="@style/Theme.LabApp">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/include_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/booking_cancel_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
+
+            <include layout="@layout/include_car_summary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/details_address" />
+
+                <TextView
+                    android:id="@+id/booking_address_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/rental_start" />
+
+                <TextView
+                    android:id="@+id/booking_start_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/rental_end" />
+
+                <TextView
+                    android:id="@+id/booking_end_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/booking_driver" />
+
+                <TextView
+                    android:id="@+id/booking_driver_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/booking_license" />
+
+                <TextView
+                    android:id="@+id/booking_license_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.LabApp.InfoRow">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:text="@string/booking_status" />
+
+                <TextView
+                    android:id="@+id/booking_status_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            </LinearLayout>
+
+            <View style="@style/Widget.LabApp.Divider" />
+
+            <LinearLayout
+                style="@style/Widget.LabApp.InfoRow"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/booking_rent"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/booking_rent_days"
+                    style="@style/Text.Caption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/grey" />
+
+                <TextView
+                    android:id="@+id/booking_rent_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.LabApp.InfoRow"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/rental_insurance"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/booking_insurance_days"
+                    style="@style/Text.Caption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/grey" />
+
+                <TextView
+                    android:id="@+id/booking_insurance_value"
+                    style="@style/Widget.LabApp.InfoValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.LabApp.InfoLabel"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:text="@string/booking_total"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/booking_total_value"
+                    style="@style/Widget.LabApp.InfoValue"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:textColor="@color/black"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/booking_cancel_button"
+        style="@style/Widget.LabApp.Button.Primary"
+        android:layout_width="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:text="@string/booking_cancel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

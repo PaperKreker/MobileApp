@@ -11,6 +11,8 @@ class CarRepositoryImpl(
 
     override suspend fun getCars(): List<Car> = remoteDataSource.getCars().map { it.toCar() }
 
+    override suspend fun getCar(id: Long): Car = remoteDataSource.getCar(id).toCar()
+
     override suspend fun searchCars(query: String): List<Car> = remoteDataSource.searchCars(query).map { it.toCar() }
 
     private fun CarDto.toCar() = Car(
@@ -20,6 +22,8 @@ class CarRepositoryImpl(
         pricePerDay = pricePerDay,
         transmission = transmission,
         fuel = fuel,
-        imageUrl = imageUrl
+        imageUrl = imageUrl,
+        address = address,
+        description = description
     )
 }

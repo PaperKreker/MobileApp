@@ -7,5 +7,7 @@ data class Car(
     val pricePerDay: Int,
     val transmission: String,
     val fuel: String,
-    val imageUrl: String?
+    val imageUrl: String?,
+    val address: String,
+    val description: String
 )

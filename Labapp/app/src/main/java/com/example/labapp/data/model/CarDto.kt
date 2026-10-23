@@ -11,5 +11,7 @@ data class CarDto(
     @SerialName("price_per_day") val pricePerDay: Int,
     val transmission: String,
     val fuel: String,
-    @SerialName("image_url") val imageUrl: String? = null
+    @SerialName("image_url") val imageUrl: String? = null,
+    val address: String = "",
+    val description: String = ""
 )

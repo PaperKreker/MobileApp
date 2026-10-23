@@ -3,7 +3,6 @@ package com.example.labapp.ui.catalog
 import android.os.Bundle
 import android.view.View
 import android.widget.SearchView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -12,7 +11,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.labapp.R
 import com.example.labapp.ui.cars.CarAdapter
 import com.example.labapp.ui.cars.CarsListView
+import com.example.labapp.ui.details.CarDetailsFragment
 import com.example.labapp.ui.home.HomeActivity
+import com.example.labapp.ui.rental.RentalFragment
 import com.example.labapp.ui.search.SearchResultsFragment
 import kotlinx.coroutines.launch
 
@@ -23,9 +24,10 @@ class CatalogFragment : Fragment(R.layout.catalog_screen) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val homeActivity = requireActivity() as HomeActivity
         val adapter = CarAdapter(
-            onBookClick = { showInDevelopment() },
-            onDetailsClick = { showInDevelopment() }
+            onBookClick = { car -> homeActivity.openScreen(RentalFragment.newInstance(car.id)) },
+            onDetailsClick = { car -> homeActivity.openScreen(CarDetailsFragment.newInstance(car.id)) }
         )
         val carsList = CarsListView(view, adapter, R.string.error_load_cars) { viewModel.loadCars() }
 
@@ -34,7 +36,7 @@ class CatalogFragment : Fragment(R.layout.catalog_screen) {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 if (query.isNullOrBlank()) return true
                 searchView.clearFocus()
-                (requireActivity() as HomeActivity).openScreen(SearchResultsFragment.newInstance(query))
+                homeActivity.openScreen(SearchResultsFragment.newInstance(query))
                 return true
             }
 
@@ -46,9 +48,5 @@ class CatalogFragment : Fragment(R.layout.catalog_screen) {
                 viewModel.state.collect { carsList.render(it) }
             }
         }
-    }
-
-    private fun showInDevelopment() {
-        Toast.makeText(requireContext(), R.string.in_development, Toast.LENGTH_SHORT).show()
     }
 }

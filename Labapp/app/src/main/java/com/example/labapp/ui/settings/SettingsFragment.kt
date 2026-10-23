@@ -11,6 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.labapp.R
+import com.example.labapp.ui.bookings.MyBookingsFragment
 import com.example.labapp.ui.home.HomeActivity
 import com.example.labapp.ui.messageRes
 import com.example.labapp.ui.profile.ProfileFragment
@@ -31,8 +32,10 @@ class SettingsFragment : Fragment(R.layout.settings_screen) {
         view.findViewById<View>(R.id.settings_profile).setOnClickListener {
             (requireActivity() as HomeActivity).openScreen(ProfileFragment())
         }
+        view.findViewById<View>(R.id.settings_bookings).setOnClickListener {
+            (requireActivity() as HomeActivity).openScreen(MyBookingsFragment())
+        }
         listOf(
-            R.id.settings_bookings,
             R.id.settings_theme,
             R.id.settings_notifications,
             R.id.settings_connect_car,

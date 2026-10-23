@@ -142,6 +142,36 @@
         <item name="android:textColor">@color/grey</item>
     </style>
 
+    <style name="Widget.LabApp.InfoLabel" parent="Text">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.LabApp.InfoValue" parent="Text">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">end</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/label_grey</item>
+    </style>
+
+    <style name="Widget.LabApp.InfoRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Widget.LabApp.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:background">@color/purple_200</item>
+    </style>
+
     <style name="Widget.LabApp.Button.Secondary">
         <item name="android:background">@drawable/bg_button_secondary</item>
         <item name="android:textColor">@color/purple_700</item>

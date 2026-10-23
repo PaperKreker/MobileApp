@@ -41,7 +41,8 @@ class UserRepositoryImpl(
         return ProfileData(
             fullName = "${profile.firstName} ${profile.lastName}",
             gender = Gender.valueOf(profile.gender),
-            avatarPath = profile.avatarPath
+            avatarPath = profile.avatarPath,
+            licenseNumber = profile.licenseNumber
         )
     }
 

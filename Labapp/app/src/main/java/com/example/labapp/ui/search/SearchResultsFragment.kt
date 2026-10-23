@@ -3,7 +3,6 @@ package com.example.labapp.ui.search
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -13,6 +12,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.labapp.R
 import com.example.labapp.ui.cars.CarAdapter
 import com.example.labapp.ui.cars.CarsListView
+import com.example.labapp.ui.details.CarDetailsFragment
+import com.example.labapp.ui.home.HomeActivity
+import com.example.labapp.ui.rental.RentalFragment
 import kotlinx.coroutines.launch
 
 class SearchResultsFragment : Fragment(R.layout.search_results_screen) {
@@ -25,9 +27,10 @@ class SearchResultsFragment : Fragment(R.layout.search_results_screen) {
         view.findViewById<TextView>(R.id.toolbar_title).setText(R.string.search_results_title)
         view.findViewById<View>(R.id.back_button).setOnClickListener { parentFragmentManager.popBackStack() }
 
+        val homeActivity = requireActivity() as HomeActivity
         val adapter = CarAdapter(
-            onBookClick = { showInDevelopment() },
-            onDetailsClick = { showInDevelopment() }
+            onBookClick = { car -> homeActivity.openScreen(RentalFragment.newInstance(car.id)) },
+            onDetailsClick = { car -> homeActivity.openScreen(CarDetailsFragment.newInstance(car.id)) }
         )
         val carsList = CarsListView(view, adapter, R.string.error_search_cars) { viewModel.search() }
 
@@ -36,10 +39,6 @@ class SearchResultsFragment : Fragment(R.layout.search_results_screen) {
                 viewModel.state.collect { carsList.render(it) }
             }
         }
-    }
-
-    private fun showInDevelopment() {
-        Toast.makeText(requireContext(), R.string.in_development, Toast.LENGTH_SHORT).show()
     }
 
     companion object {

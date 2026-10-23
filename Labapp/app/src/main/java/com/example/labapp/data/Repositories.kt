@@ -1,7 +1,10 @@
 package com.example.labapp.data
 
 import android.content.Context
+import com.example.labapp.data.local.AppDatabase
 import com.example.labapp.data.repository.AuthRepositoryImpl
+import com.example.labapp.data.repository.BookingRepositoryImpl
+import com.example.labapp.data.repository.FavoritesRepositoryImpl
 import com.example.labapp.data.repository.CarRepositoryImpl
 import com.example.labapp.data.repository.UserRepositoryImpl
 import com.example.labapp.data.source.AuthRemoteDataSource
@@ -22,4 +25,8 @@ object Repositories {
     )
 
     fun cars() = CarRepositoryImpl(CarRemoteDataSource(supabase))
+
+    fun favorites(context: Context) = FavoritesRepositoryImpl(AppDatabase.getInstance(context).favoriteDao())
+
+    fun bookings(context: Context) = BookingRepositoryImpl(AppDatabase.getInstance(context).bookingDao())
 }

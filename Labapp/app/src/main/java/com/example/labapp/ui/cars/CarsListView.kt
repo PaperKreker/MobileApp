@@ -12,6 +12,7 @@ class CarsListView(
     root: View,
     private val adapter: CarAdapter,
     private val errorMessage: Int,
+    private val emptyMessage: Int = R.string.search_empty,
     onRetryClick: () -> Unit
 ) {
     private val recyclerView: RecyclerView = root.findViewById(R.id.cars_list)
@@ -30,6 +31,7 @@ class CarsListView(
         progress.visibility = if (state is CarsUiState.Loading) View.VISIBLE else View.GONE
         errorBlock.visibility = if (state is CarsUiState.Error) View.VISIBLE else View.GONE
         errorText.setText(errorMessage)
+        emptyText.setText(emptyMessage)
 
         val cars = (state as? CarsUiState.Content)?.cars.orEmpty()
         adapter.submitList(cars)

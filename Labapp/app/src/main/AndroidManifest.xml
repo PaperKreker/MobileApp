@@ -17,7 +17,6 @@
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.LabApp.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
