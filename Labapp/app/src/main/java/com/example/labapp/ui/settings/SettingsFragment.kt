@@ -14,6 +14,7 @@ import com.example.labapp.R
 import com.example.labapp.ui.bookings.MyBookingsFragment
 import com.example.labapp.ui.home.HomeActivity
 import com.example.labapp.ui.messageRes
+import com.example.labapp.ui.owner.BecomeOwnerFragment
 import com.example.labapp.ui.profile.ProfileFragment
 import com.example.labapp.ui.showAvatar
 import kotlinx.coroutines.launch
@@ -35,10 +36,12 @@ class SettingsFragment : Fragment(R.layout.settings_screen) {
         view.findViewById<View>(R.id.settings_bookings).setOnClickListener {
             (requireActivity() as HomeActivity).openScreen(MyBookingsFragment())
         }
+        view.findViewById<View>(R.id.settings_connect_car).setOnClickListener {
+            (requireActivity() as HomeActivity).openScreen(BecomeOwnerFragment())
+        }
         listOf(
             R.id.settings_theme,
             R.id.settings_notifications,
-            R.id.settings_connect_car,
             R.id.settings_help,
             R.id.settings_invite
         ).forEach { itemId ->

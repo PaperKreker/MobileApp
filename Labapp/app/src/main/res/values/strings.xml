@@ -164,4 +164,53 @@
         <item quantity="many">x%d дней</item>
         <item quantity="other">x%d дня</item>
     </plurals>
+    <string name="owner_title">Стать арендодателем</string>
+    <string name="owner_intro">Узнайте, что включает в себя становление арендодателем в приложении. Присоединяйтесь к тысячам владельцев, зарабатывающих в приложении.</string>
+    <string name="owner_how_title">Как это работает</string>
+    <string name="owner_how_text">Размещение бесплатное, вы можете устанавливать свои цены, доступность и правила. Получение и возврат автомобиля просты, а оплата производится быстро после каждой поездки.</string>
+    <string name="owner_insurance_title">Политика страхования</string>
+    <string name="owner_insurance_text">Доступны различные уровни защиты автомобиля на случай непредвиденных ситуаций.</string>
+    <string name="owner_support_title">Мы поддержим вас</string>
+    <string name="owner_support_text">От проверки арендаторов до поддержки клиентов – вы всегда можете делиться своим автомобилем с уверенностью.</string>
+    <string name="owner_start">Начать</string>
+    <string name="add_car_title">Добавление автомобиля</string>
+    <string name="add_car_address_label">Где расположен ваш автомобиль?</string>
+    <string name="add_car_address_hint">Введите адрес</string>
+    <string name="add_car_year_label">Год выпуска</string>
+    <string name="add_car_year_hint">Год</string>
+    <string name="add_car_brand_label">Марка автомобиля</string>
+    <string name="add_car_brand_hint">Марка</string>
+    <string name="add_car_model_label">Модель</string>
+    <string name="add_car_model_hint">Модель</string>
+    <string name="add_car_mileage_hint">Пробег</string>
+    <string name="add_car_description_label">Добавьте описание</string>
+    <string name="add_car_description_hint">Пожалуйста, добавьте дополнительную информацию о вашем автомобиле, которая может быть интересна арендатору. Например, о внутреннем оформлении, мощности и других особенностях вашего автомобиля.</string>
+    <string name="add_car_price_label">Цена за день</string>
+    <string name="add_car_price_hint">Цена, ₽</string>
+    <string name="add_car_send">Отправить</string>
+    <string-array name="fuel_options">
+        <item>Топливо</item>
+        <item>Бензин</item>
+        <item>Дизель</item>
+        <item>Электро</item>
+        <item>Гибрид</item>
+    </string-array>
+    <string-array name="transmission_options">
+        <item>Трансмиссия</item>
+        <item>Автоматическая</item>
+        <item>Механическая</item>
+    </string-array>
+    <string name="add_photos_title">Добавление фотографий</string>
+    <string name="add_photos_button">Добавить фото</string>
+    <string name="add_photos_source_title">Откуда добавить фото?</string>
+    <string name="add_photos_gallery">Галерея</string>
+    <string name="add_photos_camera">Камера</string>
+    <string name="add_photos_more_title">Сделать ещё одно фото?</string>
+    <string name="add_photos_more_yes">Да</string>
+    <string name="add_photos_more_no">Нет</string>
+    <string name="add_photos_counter">%1$d из %2$d</string>
+    <string name="error_add_car">Не удалось добавить автомобиль. Попробуйте снова.</string>
+    <string name="car_added_title">Ваш автомобиль добавлен</string>
+    <string name="car_added_text">Поздравляем! Ваш автомобиль одобрен</string>
+    <string name="car_added_home">На главную</string>
 </resources>
